@@ -30,3 +30,16 @@
 * Module: one or more components and services;
 * Components: HTML and class;
 * Services: Business logic;
+
+**Important Files**
+- package.json: Contains the dependencies that keeps our libraries working;
+- node-modules folder: Place where the packages are installed;
+
+**src Folder** 
+- main.ts: main file;
+- app/app.modules.ts: root module of your application;
+- app/app.components.ts: root component;
+
+**Placing Modules**
+- On main.ts, we can see AppModules is being called;
+- On the app.module.ts, we can see that is calling our .html, and our .ts files;
