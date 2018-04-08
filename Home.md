@@ -43,3 +43,5 @@
 **Placing Modules**
 - On main.ts, we can see AppModules is being called;
 - On the app.module.ts, we can see that is calling our .html, and our .ts files;
+
+main.ts >> app.module.ts >> app.components.ts
