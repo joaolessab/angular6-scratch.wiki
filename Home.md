@@ -20,7 +20,13 @@
 - Version 1.2.3
 - Major, minor, Fix(patch)
 
-**Building blocks**
+**Building Blocks**
 * Modules: features that can be split. For example, we can have a module to a normal user and a module to an admin user;
 * Components: Controls a portions of the view on the browser (There is a root component or app component);
 * Services: Classes that contains the business logic of our application;
+
+**Building Blocks Summary**
+* Angular app: one or more modules;
+* Module: one or more components and services;
+* Components: HTML and class;
+* Services: Business logic;
