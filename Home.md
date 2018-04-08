@@ -19,3 +19,11 @@
 **Semanthic Versioning**
 Version 1.2.3
 Major, minor, Fix(patch)
+
+
+** Development Enviroment **
+[Node](https://nodejs.org/en/download/)
+Npm (It'll be installed with Node)
+Angular CLI (Command Line Interface for Angular)[https://cli.angular.io/];
+Text Editor - (VS Code)[https://code.visualstudio.com/download];
+
