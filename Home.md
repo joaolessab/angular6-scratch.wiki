@@ -107,3 +107,18 @@ main.ts >> app.module.ts >> app.components.ts
 <input [disabled]="isDisabled" [id]="myId" type="text" value="Ronaldo">
 <input bind-disabled="isDisabled" [id]="myId" type="text" value="Ronaldo">
 ```
+
+**Class Binding**
+```
+<h2 class="text-success">Codevolution</h2>
+<h2 [class]=successClass>Codevolution</h2>
+<h2 class="text-special" [class]=successClass>Codevolution</h2> (Normal class turns dumb)
+<h2 [class.text-danger]=hasError>Codevolution</h2>
+<h2 [ngClass]="messageClasses">Codevolution</h2> (Verifies all test from variable messageClasses)
+
+public messageClasses = {
+  "text-success": !this.hasError,
+  "text-danger": !this.hasError,
+  "text-special": this.isSpecial
+};
+```
