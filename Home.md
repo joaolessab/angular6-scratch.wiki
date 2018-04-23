@@ -60,9 +60,21 @@ main.ts >> app.module.ts >> app.components.ts
 - app.module.ts is modified = imported new component, declarations refreshed;
 - Now we have to call the tag that is defined on the new component to the main html view;
 
-**Calling Component**
+**Component Selector**
 ```
 - selector: 'app-test' = <app-test></app-test>
 - selector: '.app-test' = <div class="app-test"></div>
 - selector: '[app-test]' = <div app-test></div>
+```
+
+**Component Template**
+```
+- templateUrl: '/path/index.html'
+- template = '<div class="app-test"></div>'
+```
+
+**Component Template**
+```
+- stylesUrl: ['/path/index.html']
+- styles = ['div {color: red}']
 ```
