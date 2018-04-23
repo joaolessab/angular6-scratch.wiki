@@ -78,3 +78,20 @@ main.ts >> app.module.ts >> app.components.ts
 - stylesUrl: ['/path/index.html']
 - styles = ['div {color: red}']
 ```
+
+**Interpolation (Things you can do)**
+```
+<h2>Welcome {{name}}</h2>
+<h2>{{2+2}}</h2>
+<h2>{{"Welcome "+ name}}</h2>
+<h2>{{name.length}}</h2>
+<h2>{{name.toUpperCase()}}</h2>
+<h2>{{greetUser()}}</h2>
+<h2>{{siteUrl}}</h2>
+```
+
+**Interpolation (Things you cannot do)**
+```
+<h2>{{a = 2 + 2}}</h2>
+<h2>{{window.location.href}}</h2>
+```
