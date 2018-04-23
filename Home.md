@@ -104,4 +104,6 @@ main.ts >> app.module.ts >> app.components.ts
 ```
 <input [id]="myId" type="text" value="Ronaldo">
 <input [disabled]="false" [id]="myId" type="text" value="Ronaldo">
+<input [disabled]="isDisabled" [id]="myId" type="text" value="Ronaldo">
+<input bind-disabled="isDisabled" [id]="myId" type="text" value="Ronaldo">
 ```
