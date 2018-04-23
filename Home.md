@@ -61,6 +61,8 @@ main.ts >> app.module.ts >> app.components.ts
 - Now we have to call the tag that is defined on the new component to the main html view;
 
 **Calling Component**
+```
 - selector: 'app-test' = <app-test></app-test>
-- selector: '.app-test' = <div class=".app-test"></div>
+- selector: '.app-test' = <div class="app-test"></div>
 - selector: '[app-test]' = <div app-test></div>
+```
