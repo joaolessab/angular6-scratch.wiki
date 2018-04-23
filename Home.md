@@ -122,3 +122,11 @@ public messageClasses = {
   "text-special": this.isSpecial
 };
 ```
+
+**Style Bindings**
+```
+<h2 [style.color]="'orange'">Style Bindings</h2>
+<h2 [style.color]="hasError ? 'red' : 'green'">Style Bindings</h2>
+<h2 [style.color]="highLightColor">Style Bindings</h2>
+<h2 [ngStyle]="titleStyles">Style Bindings</h2>
+```
