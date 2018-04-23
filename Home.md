@@ -56,5 +56,6 @@ To create a Component:
 
 What happens when we create a Component
 - New folder is created inside app folder;
+- We can delete the test.component.spec.ts;
 - app.module.ts is modified = imported new component, declarations refreshed;
 - Now we have to call the tag that is defined on the new component to the main html view;
