@@ -51,11 +51,16 @@ main.ts >> app.module.ts >> app.components.ts
 - class = typescript;
 - metadata = information angular needs to decide if it's a component or a regular class;
 
-To create a Component:
+**To create a Component**:
 "ng g c componentName"
 
-What happens when we create a Component
+**What happens when we create a Component**
 - New folder is created inside app folder;
 - We can delete the test.component.spec.ts;
 - app.module.ts is modified = imported new component, declarations refreshed;
 - Now we have to call the tag that is defined on the new component to the main html view;
+
+**Calling Component**
+- selector: 'app-test' = <app-test></app-test>
+- selector: '.app-test' = <div class=".app-test"></div>
+- selector: '[app-test]' = <div app-test></div>
