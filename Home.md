@@ -45,3 +45,9 @@
 - On the app.module.ts, we can see that is calling our .html, and our .ts files;
 
 main.ts >> app.module.ts >> app.components.ts
+
+** Components **
+- html = html;
+- class = typescript;
+- metadata = information angular needs to decide if it's a component or a regular class;
+
