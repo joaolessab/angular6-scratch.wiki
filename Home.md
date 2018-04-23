@@ -96,11 +96,11 @@ main.ts >> app.module.ts >> app.components.ts
 <h2>{{window.location.href}}</h2>
 ```
 
-** Attribute Binding vs. Property Binding **
+**Attribute Binding vs. Property Binding**
 - Attributes = HTML (can't change);
 - Properties = DOM (can change) = id, classes, etc;
 
-** Property Binding (Why using it? Interpolations have limitations)**
+**Property Binding (Why using it? Interpolations have limitations)**
 ```
 <input [id]="myId" type="text" value="Ronaldo">
 <input [disabled]="false" [id]="myId" type="text" value="Ronaldo">
