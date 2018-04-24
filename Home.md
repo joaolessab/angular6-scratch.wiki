@@ -137,3 +137,7 @@ public messageClasses = {
 <button (click)="onClickEvent($event)">Greet</button>  
 <button (click)="greeting='Welcome João'">Greet</button> 
 ```
+
+**Template Variable References (Reffers to a HTML node and it's DOM)**
+<input #myInput type="text">
+<button (click)="logMessage(myInput.value)">Log</button>
