@@ -139,5 +139,7 @@ public messageClasses = {
 ```
 
 **Template Variable References (Reffers to a HTML node and it's DOM)**
+```
 <input #myInput type="text">
 <button (click)="logMessage(myInput.value)">Log</button>
+```
