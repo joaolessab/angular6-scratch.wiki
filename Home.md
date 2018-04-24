@@ -130,3 +130,10 @@ public messageClasses = {
 <h2 [style.color]="highLightColor">Style Bindings</h2>
 <h2 [ngStyle]="titleStyles">Style Bindings</h2>
 ```
+
+**Event Binding**
+```
+<button (click)="onClick()">Greet</button>
+<button (click)="onClickEvent($event)">Greet</button>  
+<button (click)="greeting='Welcome João'">Greet</button> 
+```
