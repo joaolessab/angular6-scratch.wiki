@@ -143,3 +143,8 @@ public messageClasses = {
 <input #myInput type="text">
 <button (click)="logMessage(myInput.value)">Log</button>
 ```
+**Two Way Binding**
+```
+<input [(ngModel)]="wayName" type="text">
+{{wayName}}
+```
