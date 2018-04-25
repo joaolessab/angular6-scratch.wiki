@@ -148,3 +148,20 @@ public messageClasses = {
 <input [(ngModel)]="wayName" type="text">
 {{wayName}}
 ```
+
+**Structural Directives**
+They add or remove HTML elements
+- ngIf
+- ngSwitch
+- ngFor
+
+**ngIf**
+```
+<div *ngIf="displayName; then thenBlock; else elseBlock"></div>
+   <ng-template #thenBlock>
+      <h2>Codevolution</h2>
+   </ng-template>
+
+   <ng-template #elseBlock>
+      <h2>Name is hidden</h2>
+   </ng-template>
