@@ -165,6 +165,7 @@ public messageClasses = {
    <ng-template #elseBlock>
       <h2>Name is hidden</h2>
    </ng-template>
+```
 
 **ngSwitch**
 ```
