@@ -225,3 +225,25 @@ public appName = "João";
 @Input() public parentData;
 //@Input('parentData') public name;
 ```
+
+
+**Sending Data from Child to Parent Component**
+```
+**Parent HTML**
+{{message}}
+ <app-testing (childEvent)="message=$event"></app-testing>
+
+**Parent JavaScript**
+public message = "";
+
+**Child HTML**
+<button (click)="fireEvent()">Send Data</button>
+
+**Child JavaScript**
+@Output() public childEvent = new EventEmitter();
+
+//Event created to emit
+fireEvent(){
+   this.childEvent.emit("Hey Codevolution");  
+}
+```
