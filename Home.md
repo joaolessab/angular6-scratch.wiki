@@ -204,3 +204,24 @@ public messageClasses = {
       <p>{{e}} - {{uniqueColor}}</p>
    </div>
 ```
+
+**Component Interaction**
+- @Input()
+- @Output()
+
+**Sending Data from Parent to Child Component**
+```
+**Parent HTML**
+<app-testing [parentData]="appName"></app-testing>
+
+**Parent JavaScript**
+public appName = "João";
+
+**Child HTML**
+<h2>{{"Hello " + parentData}}</h2>
+<!--h2>{{"Hello " + name}}</h2-->
+
+**Child JavaScript**
+@Input() public parentData;
+//@Input('parentData') public name;
+```
