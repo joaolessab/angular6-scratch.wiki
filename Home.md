@@ -297,7 +297,9 @@ fireEvent(){
 **How we use services? R: Dependency injection**
 
 **Dependency Injection**
-- Code without ID:
+- Code without ID 
+- (We don't have control of our code);
+- (anytime that the dependency changes, the car needs to be changed too. A new parameter for example);
 ```
 class Engine{
    constructor();
@@ -317,6 +319,22 @@ class Car{
    constructor(){
       this.engine = new Engine();
       this.tires = new Tires();
+   }
+}
+```
+
+**DI as a design pattern**
+- A class receives its dependencies from external resources rather than creating them itself;
+
+**Dependency Injection**
+- Code with ID 
+```
+class Car{
+   engine;
+   tires;
+   constructor(engine, tires){
+      this.engine = engine;
+      this.tires = tires;
    }
 }
 ```
