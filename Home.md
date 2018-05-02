@@ -373,7 +373,7 @@ var myCar = new Car(myEngine, myTires, depA, depB, depAB, depC);
 - Declare the service as a dependency in the class that needs it;
 - (Employee Service -> Employee List, Employee Detail)
 
-**Creating Service**
+**1- Creating Service**
 ng g s nameoftheservice
 
 ```
@@ -387,10 +387,8 @@ getEmployees(){
 }
 ```
 
-**Registering (Hierarchical DI in Angular)**
-- AppModule >> AppComponent
-                            >> EmpList
-                            >> EmpDetail
+**2 - Registering (Hierarchical DI in Angular)**
+- AppModule >> AppComponent >> EmpList, EmpDetail
 
 - The right is to register the service on the AppModule (app.module.ts);
 ```
@@ -399,4 +397,14 @@ import { EmployeeService } from './employee.service';
 
 ```
 providers: [EmployeeService]
+```
+
+**3 - Mentioning the service on the classes you want**
+```
+constructor(private _employeeService: EmployeeService) { }
+
+//Called once the component is initialized
+ngOnInit() {
+   this.employees = this._employeeService.getEmployees();
+}
 ```
