@@ -373,3 +373,16 @@ var myCar = new Car(myEngine, myTires, depA, depB, depAB, depC);
 - Declare the service as a dependency in the class that needs it;
 - (Employee Service -> Employee List, Employee Detail)
 
+**Creating Service**
+ng g s nameoftheservice
+
+```
+getEmployees(){
+   return [
+      {"id": 1, "name": "Andrew", "age": 30},
+      {"id": 2, "name": "Sophia", "age": 31},
+      {"id": 3, "name": "Cris", "age": 32},
+      {"id": 4, "name": "David", "age": 14}
+   ];
+}
+```
