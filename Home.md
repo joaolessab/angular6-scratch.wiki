@@ -280,3 +280,18 @@ fireEvent(){
 <h2>{{date | date:'mediumTime'}}</h2>
 <h2>{{date | date:'longTime'}}</h2>
 ```
+
+**Services**
+- We don't need to duplicate the same information to show in different views;
+- We can create a service to use it as a source;
+- We violate the principles of repeating ourselves;
+- We violate the Single Responsibility Principle;
+
+- The solution is a Service (that is a class with a specific purpose);
+
+**Services Advantages**
+- Share data;
+- Implement application logic;
+- External interaction;
+
+**How we use services? R: Dependency injection**
