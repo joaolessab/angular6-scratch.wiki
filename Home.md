@@ -386,3 +386,17 @@ getEmployees(){
    ];
 }
 ```
+
+**Registering (Hierarchical DI in Angular)**
+- AppModule >> AppComponent
+                            >> EmpList
+                            >> EmpDetail
+
+- The right is to register the service on the AppModule (app.module.ts);
+```
+import { EmployeeService } from './employee.service';
+```
+
+```
+providers: [EmployeeService]
+```
