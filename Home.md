@@ -297,7 +297,7 @@ fireEvent(){
 **How we use services? R: Dependency injection**
 
 **Dependency Injection**
-- Code without ID 
+- Code without DI 
 - (We don't have control of our code);
 - (anytime that the dependency changes, the car needs to be changed too. A new parameter for example);
 ```
@@ -327,7 +327,7 @@ class Car{
 - A class receives its dependencies from external resources rather than creating them itself;
 
 **Dependency Injection**
-- Code with ID 
+- Code with DI 
 ```
 class Car{
    engine;
@@ -338,3 +338,38 @@ class Car{
    }
 }
 ```
+
+```
+var myEngine = new Engine();
+var myTires = new Tires();
+var myCar = new Car(myEngine, myTires);
+```
+
+```
+var myEngine = new Engine();
+var myTires = new Tires(parameter);
+var myCar = new Car(myEngine, myTires);
+```
+
+```
+var myEngine = new Engine(parameter);
+var myTires = new Tires();
+var myCar = new Car(myEngine, myTires);
+```
+
+```
+var myEngine = new Engine();
+var myTires = new Tires();
+var depA = new dependency();
+var depB = new dependency();
+var depAB = new dependency();
+var depC = new dependency(depAB);
+var myCar = new Car(myEngine, myTires, depA, depB, depAB, depC);
+```
+
+**How to Use Services**
+- Create the service;
+- Register with Injector;
+- Declare the service as a dependency in the class that needs it;
+- (Employee Service -> Employee List, Employee Detail)
+
