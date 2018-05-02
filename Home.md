@@ -295,3 +295,28 @@ fireEvent(){
 - External interaction;
 
 **How we use services? R: Dependency injection**
+
+** Dependency Injection**
+- Code without ID:
+```
+class Engine{
+   constructor();
+}
+```
+
+```
+class Tires{
+   constructor();
+}
+```
+
+```
+class Car{
+   engine;
+   tires;
+   constructor(){
+      this.engine = new Engine();
+      this.tires = new Tires();
+   }
+}
+```
