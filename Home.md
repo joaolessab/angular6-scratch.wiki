@@ -472,3 +472,9 @@ getEmployees(): Observable<IEmployee[]>{
   return this.http.get<IEmployee[]>(this._url);
 }
 ```
+
+- Now we're gonna subscribe the components
+- On the employee-list.component.ts and on the employee-detail.component.ts:
+```
+this._employeeService.getEmployees().subscribe(data => this.employees = data);
+```
