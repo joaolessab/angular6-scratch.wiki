@@ -460,3 +460,15 @@ export interface IEmployee{
     age: number
 }
 ```
+
+- Go back to the employee.services.ts and add:
+```
+import { IEmployee } from './employee';
+import { Observable } from 'rxjs/Observable';
+```
+
+```
+getEmployees(): Observable<IEmployee[]>{
+  return this.http.get<IEmployee[]>(this._url);
+}
+```
