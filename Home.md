@@ -499,3 +499,21 @@ errorHandler(error: HttpErrorResponse){
   return Observable.throw(error.message || "Server Error");
 }
 ```
+
+- On the employee-list.component.ts:
+
+```
+public errorMsg;
+
+ngOnInit() {
+    this._employeeService.getEmployees()
+      .subscribe(data => this.employees = data,
+                error => this.errorMsg = error);
+  }
+```
+
+- And we bind it at the view:
+```
+<h3>{{errorMsg}}</h3>
+```
+
