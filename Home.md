@@ -408,3 +408,14 @@ ngOnInit() {
    this.employees = this._employeeService.getEmployees();
 }
 ```
+
+**HTTP and Observables**
+- Our service is hardcoded, we need to use HTTP;
+- Both of our components listen from the employee service;
+- The service is going to get from HTTP request and get a observable;
+- The HTTP is going to request the Database and get a response;
+
+**Observables**
+- Source sends an information to the Newspaper company (Database);
+- Newspaper company translates and converts the info to the final houses (Employee Service);
+- Only the houses that are subscribed are going to receive the news (Emp. List; Emp. Details);
