@@ -427,3 +427,12 @@ ngOnInit() {
 - Receive the observable and cast it into an employee array;
 - Subscribe the observable from EmpList and EmpDetails;
 - Assign the employee to a local variable;
+
+**HTTP Client Module for Angular 5**
+- On the app.module.ts:
+```
+import { HttpClientModule } from '@angular/common/http';
+```
+```
+imports: [HttpClientModule]
+```
