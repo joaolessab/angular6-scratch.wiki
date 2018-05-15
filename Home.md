@@ -436,3 +436,27 @@ import { HttpClientModule } from '@angular/common/http';
 ```
 imports: [HttpClientModule]
 ```
+
+- On the employee.service.ts:
+```
+import { HttpClient } from '@angular/common/http';
+```
+
+```
+private _url: string = "/assets/data/employees.json";
+
+constructor(private http: HttpClient) { }
+
+getEmployees(){
+  return this.http.get(this._url);
+}
+```
+
+- Now we create an interface called "employee.ts"
+```
+export interface IEmployee{
+    id: number,
+    name: string,
+    age: number
+}
+```
