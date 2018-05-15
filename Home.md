@@ -422,3 +422,8 @@ ngOnInit() {
 - HTTP call = single item
 - HTTP response = single item;
 
+**We have 4 steps then**
+- HTTP get request from EmpService;
+- Receive the observable and cast it into an employee array;
+- Subscribe the observable from EmpList and EmpDetails;
+- Assign the employee to a local variable;
