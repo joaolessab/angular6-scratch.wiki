@@ -532,7 +532,76 @@ ngOnInit() {
 ng new projectname --routing
 ```
 
-- Now we manipulate index.html and under the head tag:
+- If we want to add routing to an existing application:
+Manipulate the index.html and under the head tag:
 ```
 <base href="/">
+```
+
+- In the app folder, create the file app-routing.module.ts
+```
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+
+const routes: Routes = [];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+```
+
+- Then we import on the app.module.ts
+```
+imports: [AppRoutingModule]
+```
+
+- Now we're going to starting creating components to the application:
+```
+ng g c department-list -it(inline template) -is (inline style)
+ng g c employee-list -it(inline template) -is (inline style)
+```
+
+- Now we config the routes on app-routing-module.ts (Each route is a object):
+```
+import { DepartmentListComponent } from './department-list/department-list.component';
+import { EmployeeListComponent } from './employee-list/employee-list.component';
+
+const routes: Routes = [
+  { path: 'department', component: DepartmentListComponent },
+  { path: 'employees', component: EmployeeListComponent }
+];
+```
+
+- We will have to call them twice if we don't make an array to export for app.module.ts. Then we have to create it on app-routing-module.ts:
+```
+export const routingComponents = [DepartmentListComponent, EmployeeListComponent];
+```
+
+- We go to the app.module.ts and add only the new array, so that way we just have to import routes once:
+```
+import { AppRoutingModule, routingComponents } from './app-routing.module';
+import { AppComponent } from './app.component';
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    routingComponents
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+```
+
+- In the app.component.html, we can see the tag <router-outlet></router-outlet> where the views are going to be placed;
+- Let's add some buttons:
+- Now we go to the app.component.html and add the HTML to call the routes using routerLink. The routerLinkActive is a CSS class to change to button style:
+```
+<a routerLink="/departments" routerLinkActive="active">Departments</a>
+<a routerLink="/employees" routerLinkActive="active">Employees</a>
 ```
