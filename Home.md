@@ -517,3 +517,22 @@ ngOnInit() {
 <h3>{{errorMsg}}</h3>
 ```
 
+**Routing and Navigation**
+- We are going to create a new project to do this;
+- We will have two buttons to navigate between different views (Departments and Employees) changing the URL;
+
+**Steps to do:**
+1. Create a new project with angular routing option;
+2. Generate department and employees list components;
+3. Configure the routes;
+4. Add buttons and use directives to navigate;
+
+- To create a project with routing:
+```
+ng new projectname --routing
+```
+
+- Now we manipulate index.html and under the head tag:
+```
+<base href="/">
+```
