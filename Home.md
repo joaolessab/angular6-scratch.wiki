@@ -605,3 +605,25 @@ import { AppComponent } from './app.component';
 <a routerLink="/departments" routerLinkActive="active">Departments</a>
 <a routerLink="/employees" routerLinkActive="active">Employees</a>
 ```
+
+**Wildcard Routes (It has to be the LAST ONE)**
+- We create a new component to generate the wildcard;
+- In the app-routing.module.ts:
+```
+import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
+{ path: '**', component: PageNotFoundComponent }
+```
+
+- We have to create some default route for not getting the not found message:
+```
+{ path: '', component: DepartmentListComponent}
+```
+
+- Or instead of specifing the component, we can make it redirect:
+```
+//{ path: '', redirectTo: '/departments', pathMatch: 'prefix'},
+{ path: '', redirectTo: '/departments', pathMatch: 'full'},
+```
+
+- Prefix matches only a piece of the url;
+- Full matches the entire url typed;
