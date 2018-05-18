@@ -627,3 +627,49 @@ import { PageNotFoundComponent } from './page-not-found/page-not-found.component
 
 - Prefix matches only a piece of the url;
 - Full matches the entire url typed;
+
+**Route Parameters**
+- In the department list, we're going to have our languages such as: Angular, Node, MongoDB, Ruby, etc;
+- We're going to call the language on the department detail through the route parameter;
+
+- The url on the app-routing-module.ts is going to be:
+```
+{ path: 'departments/:id', component: DepartmentDetailComponent},
+```
+
+- On the department-list.component.ts:
+```
+import { Router } from '@angular/router';
+```
+```
+constructor(private router: Router) { }
+```
+```
+onSelect(department){
+   this.router.navigate(['/departments', department.id]);
+}
+```
+
+- On it's HTML:
+```
+<li (click)="onSelect(department)" 
+```
+
+- How do we read this paratemer now?
+- On the department-details.component.ts:
+```
+import { ActivatedRoute } from '@angular/router';
+constructor(private route: ActivatedRoute) { }
+```
+
+```
+public departmentId;
+ngOnInit() {
+    let id = parseInt(this.route.snapshot.paramMap.get('id'));
+    this.departmentId = id;
+}
+```
+
+```
+<p>You selected the department with the id number = {{departmentId}}</p>
+```
