@@ -753,3 +753,17 @@ isSelected(department){
   return department.id === this.selectedId;
 }
 ```
+
+**Relative Navigations**
+The relative ones are used to make routes dynamic if we want to change them on the route module
+```
+{ path: '', redirectTo: '/department-list', pathMatch: 'full'},
+{ path: 'department-list', component: DepartmentListComponent },
+{ path: 'department-list/:id', component: DepartmentDetailComponent}
+```
+
+```
+this.router.navigate([department.id], {relativeTo: this.route}); //This is appending to the url independent of what is the current url
+
+this.router.navigate(['../', {id: selectedId}], {relativeTo: this.route});
+```
