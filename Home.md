@@ -711,3 +711,45 @@ ngOnInit() {
   });
  }
 ```
+
+**Optional Route Parameters (parameter that does not effect our view)**
+- HTML (department detail):
+```
+<div>
+  <button (click)="goToDepartments()">Back</button>
+</div>
+```
+
+- JS (department detail)(The key is here when we pass the selected id inside a dictionary then the URL will be modified):
+```
+goToDepartments() {
+ let selectedId = this.departmentId ? this.departmentId : null;
+ this.router.navigate(['/departments', {id: selectedId}]);
+}
+```
+
+- JS (Department List):
+```
+import { Router, ActivatedRoute, ParamMap } from '@angular/router';
+
+```
+
+- The bind class on the LI
+```
+[class.selected]="isSelected(department)
+```
+
+```
+constructor(private router: Router, private route: ActivatedRoute) { }
+
+ngOnInit() {
+  this.route.paramMap.subscribe((params: ParamMap) => {
+  let id = parseInt(params.get('id'));
+  this.selectedId = id;
+  });
+}
+
+isSelected(department){
+  return department.id === this.selectedId;
+}
+```
