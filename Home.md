@@ -673,3 +673,41 @@ ngOnInit() {
 ```
 <p>You selected the department with the id number = {{departmentId}}</p>
 ```
+
+**paramMap Observable**
+- We're going to add a previous and next button to the route navigation
+
+- HTML Content:
+```
+<a (click)="goPrevious()">Previous</a>
+<a (click)="goNext()">Next</a>
+```
+- On the JS File:
+```
+import { Router } from '@angular/router';
+constructor(private router: Router) { }
+
+
+goPrevious() {
+ let previousId = this.departmentId - 1;
+ this.router.navigate(['/departments', previousId]);
+}
+
+goNext() {
+ let nextId = this.departmentId + 1;
+ this.router.navigate(['/departments', nextId]);
+}
+```
+
+- Angular reuses the view, so it won't work yet, we need to use the observable:
+```
+ngOnInit() {
+ //let id = parseInt(this.route.snapshot.paramMap.get('id'));
+ //this.departmentId = id;
+ 
+ this.route.paramMap.subscribe((params: ParamMap) => {
+  let id = parseInt(params.get('id'));
+  this.departmentId = id;
+  });
+ }
+```
