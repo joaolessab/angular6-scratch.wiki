@@ -767,3 +767,53 @@ this.router.navigate([department.id], {relativeTo: this.route}); //This is appen
 
 this.router.navigate(['../', {id: selectedId}], {relativeTo: this.route});
 ```
+
+**Child Routes**
+- Some routes can only be viewed with some other routes;
+- Details of a selected department;
+- We created two another components: Department Overview and Department Contact;
+
+- On the app routing module, we're going to create the children routes
+```
+import { DepartmentOverviewComponent } from './department-overview/department-overview.component';
+import { DepartmentContactComponent } from './department-contact/department-contact.component';
+
+{
+  path: 'departments/:id',
+  component: DepartmentDetailComponent,
+  children: [
+    { path: 'overview', component: DepartmentOverviewComponent},
+    { path: 'contact', component: DepartmentContactComponent }
+ ]
+}
+
+
+export const routingComponents = [
+                                  DepartmentListComponent,
+                                  EmployeeListComponent,
+                                  PageNotFoundComponent,
+                                  DepartmentDetailComponent,
+                                  DepartmentOverviewComponent,
+                                  DepartmentContactComponent
+                                 ];
+```
+
+- On the department detail component HTML:
+```
+<p>
+  <button (click)="showOverview()">Overview</button>
+  <button (click)="showContact()">Contact</button>
+</p>
+<router-outlet></router-outlet>
+```
+
+- On the department detail JS:
+```
+showOverview() {
+  this.router.navigate(['overview'], {relativeTo: this.route});
+}
+
+showContact() {
+  this.router.navigate(['contact'], {relativeTo: this.route});
+}
+```
