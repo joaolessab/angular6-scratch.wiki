@@ -1,4 +1,3 @@
-## Login App ##
 - First I have made a proxy configuration on my package.json
 ```
   "scripts": {
