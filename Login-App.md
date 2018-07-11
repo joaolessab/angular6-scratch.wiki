@@ -14,3 +14,5 @@
     }
 }
 ```
+
+- Create new 2 components, login and admin;
